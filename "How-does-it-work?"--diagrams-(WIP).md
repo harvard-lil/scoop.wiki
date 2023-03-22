@@ -119,7 +119,7 @@ stateDiagram-v2
 ```mermaid
 flowchart TD
     A(Scoop Instance)
-    B(gzip flag)
+    B(gzip flag*)
     A-->C
     B-->C
     C[scoopToWARC]
@@ -147,13 +147,54 @@ flowchart TD
 
 ## Scoop.toWACZ() sequence
 
-🚧🚧🚧
+```mermaid
+flowchart TD
+    A(Scoop Instance)
+    B(RAW flag*)
+    C(Signing server info*)
+    A-->D
+    B-->D
+    C-->D
+    D[scoopToWACZ]
+    D-->E
+
+    E([Check capture state])
+    E-->F
+
+    F([scoopToWARC])
+    F-->G 
+
+    G([js-wacz on WARC])
+
+    H[Signing Server]
+    G<-.->|Optional| H
+
+    J[WACZ as ArrayBuffer]
+    G-->J
+
+    I[RAW exchanges]
+    G<-.->|Optional|I
+```
 
 ---
 
 
 ## Capture in CLI context
 
-🚧🚧🚧
+```mermaid
+stateDiagram-v2
+    state "Invoke" as args
+    state "Parse options" as options
+    state "Scoop.capture(url, options)" as capture
+    state "capture.toWARC / toWACZ" as export
+    state "Save to disk" as save
+    state "Exit with error code" as exit
 
----
+    [*] --> args
+    args --> options
+    options --> capture
+    capture --> export: Scoop Instance
+    export --> save: ArrayBuffer
+    save --> exit 
+    exit --> [*]
+```
