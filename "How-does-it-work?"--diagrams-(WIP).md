@@ -1,3 +1,7 @@
+Simplified diagrams to explain how **Scoop** captures the web.
+
+---
+
 ## Bird's-eye view: Capture, main url is a web page
 ```mermaid
 flowchart LR
@@ -60,7 +64,8 @@ flowchart TD
 ## Scoop.capture() sequence
 ```mermaid
 stateDiagram-v2
-    state "Start Intercepter" as intercepter
+    state "Start Browser" as browser
+    state "Start Proxy" as intercepter
     state "Detect non-web resource" as nonwebdetect
     state "Capture of non-web resource" as nonwebcapture
     state "Initial page load" as pageload
@@ -77,7 +82,8 @@ stateDiagram-v2
     state "Gather Provenance Info" as provenanceinfo
     state "Teardown" as teardown
 
-    [*] --> intercepter
+    [*] --> browser
+    browser --> intercepter
     intercepter --> nonwebdetect
     nonwebdetect --> nonwebcapture
     nonwebdetect --> pageload
@@ -110,7 +116,32 @@ stateDiagram-v2
 
 ## Scoop.toWARC() sequence
 
-🚧🚧🚧
+```mermaid
+flowchart TD
+    A(Scoop Instance)
+    B(gzip flag)
+    A-->C
+    B-->C
+    C[scoopToWARC]
+    C-->D
+
+    D([Check capture state])
+    D-->E
+
+    E([Generate WARC info section])
+    E-->F
+
+    F([Generate WARC records section])
+    F-->G
+
+    G([Merge sections])
+    G-->H
+
+    H[WARC as ArrayBuffer]
+```
+
+**Notes:**
+- The WARC sections are generated using [warcio.js](https://github.com/webrecorder/warcio.js), which also handles per-segment GZIP compression
 
 ---
 
