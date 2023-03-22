@@ -1,4 +1,4 @@
-## Birdseye view: Capture, main url is a web page
+## Bird's-eye view: Capture, main url is a web page
 ```mermaid
 flowchart LR
     A[Scoop]
@@ -16,7 +16,7 @@ Unless specified otherwise, everything the browser _"sees"_ is captured via the 
 
 ---
 
-## Bridseye view: Capture, main url is _not_ a web page
+## Bird's-eye view:: Capture, main url is _not_ a web page
 ```mermaid
 flowchart LR
     A[Scoop]
